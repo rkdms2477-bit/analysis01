@@ -66,9 +66,13 @@ $('load-basic').onclick = async () => {
   const b = $('load-basic'); b.disabled = true; b.textContent = '불러오는 중…';
   try {
     $('status').textContent = '기본 Excel 내려받는 중…';
-    const [x, c] = await Promise.all([fetch('./data/io-2023.xlsx'), fetch('./data/classification.csv')]);
-    if (!x.ok) throw Error('기본 Excel 다운로드 실패 (HTTP ' + x.status + ')');
-    if (!c.ok) throw Error('분류표 다운로드 실패 (HTTP ' + c.status + ')');
+    // data 폴더 안(권장)과 저장소 맨 바깥 두 위치를 차례로 찾는다.
+    const get = async (name, label) => {
+      let last = 404;
+      for (const url of ['./data/' + name, './' + name]) { const r = await fetch(url); if (r.ok) return r; last = r.status; }
+      throw Error(label + ' 다운로드 실패 (HTTP ' + last + ')');
+    };
+    const [x, c] = await Promise.all([get('io-2023.xlsx', '기본 Excel'), get('classification.csv', '분류표')]);
     await load(await x.arrayBuffer(), await c.text());
   } catch (e) { $('status').textContent = '준비 실패: ' + e.message + ' — 연결 상태를 확인하고 새로고침하세요.'; }
   finally { const ready = !$('sheet').disabled; b.textContent = ready ? '자료 불러오기 완료' : '자료 다시 불러오기'; b.disabled = ready; }
