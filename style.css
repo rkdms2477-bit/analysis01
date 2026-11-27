@@ -15,3 +15,10 @@ tr.sum td{font-weight:700;background:#f1f5f9}
 .scroll td:not(:first-child):not(:nth-child(2)){font-variant-numeric:tabular-nums}
 #guide li{margin:8px 0}
 .loading-status button{margin-top:6px}
+
+/* 상단 메뉴: 눌러볼 수 있는 네모난 버튼 모양 */
+nav{gap:10px;position:sticky;top:0;z-index:10}
+nav a{display:inline-block;padding:9px 16px;border:1.5px solid #145c70;border-radius:8px;background:#eaf5f7;color:#123b50;font-weight:700;text-decoration:none;box-shadow:0 2px 0 #145c70;transition:background .15s,color .15s,transform .1s,box-shadow .1s}
+nav a:hover{background:#145c70;color:#fff}
+nav a:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:600px){nav a{padding:8px 12px;font-size:.92rem}}
