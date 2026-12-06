@@ -282,30 +282,3 @@ $('cmp-form').onsubmit = async e => {
   } catch (err) { $('cmp-status').textContent = '계산 실패: ' + err.message; }
   finally { $('cmp-run').disabled = false; }
 };
-/* 7. 연구용 비교: 집적회로와 승용차 */
-(() => {
-  const section = text('section', '');
-  section.className = 'card';
-
-  const amount = document.createElement('input');
-  amount.type = 'number';
-  amount.min = '1';
-  amount.step = '1';
-  amount.value = '10000';
-
-  const label = text('label', '각 부문의 최종수요 증가액 (백만원) ');
-  label.append(amount);
-
-  const run = text('button', '집적회로·승용차 비교');
-  const save = text('button', '결과 CSV 저장');
-  save.disabled = true;
-
-  const status = text('p', '먼저 상단에서 자료를 불러오세요.');
-  status.setAttribute('aria-live', 'polite');
-
-  const output = text('div', '');
-  output.style.overflowX = 'auto';
-
-  section.append(
-    text('h2', '7. 연구용 비교: 집적회로와 승용차'),
-    label, run, 
